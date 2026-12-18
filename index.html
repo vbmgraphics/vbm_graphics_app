@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VBM GRAPHICS — All India Online Service</title>
+    <meta name="theme-color" content="#050507">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Typography: Cinzel, Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            background-color: #050507;
+            color: #F5F5F7;
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans Devanagari", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .brand-title {
+            font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            background: linear-gradient(90deg, #FFE4E8 0%, #FDA4AF 28%, #FB7185 62%, #E11D48 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Crisp, balanced uppercase VBM emblem inside the #E50914 badge */
+        .vbm-badge-mark {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 900;
+            font-size: 10.5px;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            font-kerning: none;
+            font-variant-numeric: tabular-nums;
+            text-rendering: geometricPrecision;
+            -webkit-font-smoothing: antialiased;
+            color: #FFFFFF;
+            display: inline-block;
+            transform: translateX(0.02em);
+        }
+        .ti-card {
+            background-color: #111114;
+            border: 1px solid #27272A;
+        }
+        .ti-card:active {
+            transform: scale(0.985);
+            transition: transform 0.12s ease;
+        }
+        .glass-bar {
+            background: rgba(17, 17, 20, 0.92);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid #27272A;
+            box-shadow: 0 12px 34px -10px rgba(229, 9, 20, 0.34);
+        }
+        .tab-section {
+            display: none;
+            animation: fadeUp 0.2s ease-out forwards;
+        }
+        .tab-section.active {
+            display: block;
+        }
+        /* Strictly hidden modal baseline so closed modals never block clicks */
+        .modal-overlay {
+            display: none;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .modal-overlay.is-open {
+            display: flex;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            pointer-events: auto;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .sheet-animate {
+            animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes offerSlideIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .offer-slide-anim {
+            animation: offerSlideIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .offer-banner-card {
+            background: linear-gradient(135deg, #16161A 0%, #111114 60%, #0D0D10 100%);
+            border: 1px solid #27272A;
+            box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.85);
+        }
+        .offer-badge-pill {
+            background: linear-gradient(135deg, #FF1E2D 0%, #E50914 55%, #99060E 100%);
+            border: 1px solid rgba(255, 180, 186, 0.36);
+            box-shadow: 0 6px 18px -4px rgba(229, 9, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            letter-spacing: 0.11em;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        }
+        .receipt-icon-box {
+            background: rgba(127, 29, 29, 0.28);
+            border: 1px solid rgba(229, 9, 20, 0.38);
+        }
+        .order-receipt-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(24, 24, 28, 0.98) 0%, #111114 100%);
+            border: 1px solid #27272A;
+            border-top: 2px solid rgba(229, 9, 20, 0.65);
+        }
+        .order-receipt-card::before,
+        .order-receipt-card::after {
+            content: '';
+            position: absolute;
+            top: 46px;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background-color: #050507;
+            border: 1px solid #27272A;
+            pointer-events: none;
+        }
+        .order-receipt-card::before { left: -6px; }
+        .order-receipt-card::after { right: -6px; }
+        .app-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 5.5rem;
+            transform: translateX(-50%) translateY(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 70;
+        }
+        .app-toast.is-visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center bg-[#020203]">
+
+    <!-- Mobile App Shell -->
+    <div class="w-full max-w-[460px] min-h-screen bg-[#050507] relative flex flex-col sm:border-x sm:border-[#27272A] shadow-2xl">
+
+        <!-- Sticky Frosted-Glass Top Header -->
+        <header class="sticky top-0 z-30 glass-bar border-x-0 border-t-0 px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#E50914] flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(229,9,20,0.45)] overflow-hidden">
+                    <span class="vbm-badge-mark">VBM</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="brand-title text-[14.5px] leading-none truncate">VBM GRAPHICS</div>
+                    <div class="text-[10.5px] font-medium text-zinc-400 mt-1 truncate" data-i18n="subtitle">All India Online Service</div>
+                </div>
+            </div>
+
+            <!-- Language Switcher Pill -->
+            <div class="inline-flex items-center bg-[#18181B] p-1 rounded-xl border border-[#27272A] shrink-0">
+                <button type="button" onclick="setLanguage('hi')" id="lang-hi" class="lang-btn px-2 py-1 rounded-lg text-[10px] font-semibold bg-[#E50914] text-white transition-all cursor-pointer">हिन्दी</button>
+                <button type="button" onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-zinc-400 transition-all cursor-pointer">EN</button>
+                <button type="button" onclick="setLanguage('hinglish')" id="lang-hinglish" class="lang-btn px-2 py-1 rounded-lg text-[10px] font-semibold text-zinc-400 transition-all cursor-pointer">Hinglish</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 px-4 pt-4 pb-28 space-y-5">
+
+            <!-- ================= TAB 1: HOME ================= -->
+            <section id="tab-home" class="tab-section active space-y-5">
+                <!-- Bold Titanium Hero Card -->
+                <div class="relative rounded-3xl overflow-hidden p-6 ti-card border-[#3F3F46] bg-gradient-to-br from-[#181012] via-[#111114] to-[#0B0B0D] shadow-[0_18px_42px_-16px_rgba(229,9,20,0.32)]">
+                    <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-[#E50914]/25 blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/90 border border-[#27272A] text-[10.5px] font-semibold text-zinc-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span data-i18n="hero_badge">All India Online Service</span>
+                            </span>
+                            <span class="text-xs font-bold text-amber-400">4.9 / 5.0 ★</span>
+                        </div>
+
+                        <h1 class="text-[26px] font-extrabold leading-tight tracking-tight text-white" data-i18n="hero_tagline">हर विचार को दें एक नई पहचान।</h1>
+                        <p class="text-[13px] text-zinc-400 leading-relaxed" data-i18n="hero_desc">प्रीमियम लोगो, पोस्टर, शादी कार्ड, रील्स एडिटिंग और ब्रांडिंग — तेज़ ऑनलाइन डिलीवरी।</p>
+
+                        <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="switchTab('order')"
+                               class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E50914] hover:bg-[#c80812] text-white font-bold text-[13.5px] shadow-[0_8px_24px_rgba(229,9,20,0.4)] transition-all cursor-pointer">
+                                <span data-i18n="cta_order">ऑर्डर करें</span>
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                            <button type="button" onclick="switchTab('gallery')" class="px-4 py-3 rounded-2xl bg-zinc-900 border border-[#27272A] text-zinc-200 font-semibold text-[13.5px] cursor-pointer" data-i18n="cta_gallery">गैलरी</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slim Auto-Sliding Offer Banner (3500ms, no arrows/counters/Claim button) -->
+                <div id="offer-strip"
+                     role="button"
+                     tabindex="0"
+                     onmouseenter="setOfferPaused(true)"
+                     onmouseleave="setOfferPaused(false)"
+                     ontouchstart="onOfferTouchStart(event)"
+                     ontouchend="onOfferTouchEnd(event)"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();claimOfferToOrder(offerIdx);}"
+                     onclick="claimOfferToOrder(offerIdx)"
+                     class="offer-banner-card rounded-3xl px-5 py-4 min-h-[126px] flex flex-col justify-between gap-3 cursor-pointer overflow-hidden focus:outline-none focus:ring-2 focus:ring-[#E50914]/60">
+                    <div id="offer-slide-content" class="flex items-center justify-between gap-3 offer-slide-anim">
+                        <div class="min-w-0 space-y-1">
+                            <span id="offer-tag" class="offer-badge-pill inline-flex items-center px-3.5 py-1 rounded-full text-white text-[10px] font-extrabold uppercase">NEW YEAR SPECIAL</span>
+                            <div id="offer-text" class="text-[21px] font-extrabold tracking-tight text-white leading-tight truncate">Flat 10% OFF</div>
+                            <div id="offer-sub" class="text-[12px] text-zinc-400 leading-snug truncate">सभी डिज़ाइन पर सीधा डिस्काउंट</div>
+                        </div>
+                        <span class="shrink-0 px-4 py-2 rounded-2xl bg-white text-[#09090B] text-[12.5px] font-extrabold shadow-md" data-i18n="offer_cta_pill">ऑफ़र</span>
+                    </div>
+                    <div id="offer-dots" class="flex items-center justify-center gap-1.5 pt-0.5"></div>
+                </div>
+
+                <!-- 2x2 Bento KPI Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="ti-card rounded-2xl p-4">
+                        <div class="text-2xl font-extrabold text-white">1,000+</div>
+                        <div class="text-xs text-zinc-400 mt-1" data-i18n="kpi_projects">Projects</div>
+                    </div>
+                    <div class="ti-card rounded-2xl p-4">
+                        <div class="text-2xl font-extrabold text-white">150+</div>
+                        <div class="text-xs text-zinc-400 mt-1" data-i18n="kpi_clients">Clients</div>
+                    </div>
+                    <div class="ti-card rounded-2xl p-4">
+                        <div class="text-2xl font-extrabold text-white">4+</div>
+                        <div class="text-xs text-zinc-400 mt-1" data-i18n="kpi_exp">Years Experience</div>
+                    </div>
+                    <div class="ti-card rounded-2xl p-4">
+                        <div class="text-2xl font-extrabold text-amber-400">4.9 / 5.0★</div>
+                        <div class="text-xs text-zinc-400 mt-1" data-i18n="kpi_rating">Google Rating</div>
+                    </div>
+                </div>
+
+                <!-- Quick Services Grid -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between px-0.5">
+                        <h2 class="text-[17px] font-bold text-white" data-i18n="sec_services">प्रमुख सेवाएँ</h2>
+                        <button type="button" onclick="switchTab('services')" class="text-xs font-semibold text-[#E50914] cursor-pointer" data-i18n="see_all">सभी देखें →</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5" id="home-services-preview"></div>
+                </div>
+
+                <!-- Auto-Sliding Google Reviews -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between px-0.5">
+                        <h2 class="text-[17px] font-bold text-white" data-i18n="sec_reviews">Google रिव्यू</h2>
+                        <span class="text-xs font-bold text-amber-400">4.9 / 5.0 ★</span>
+                    </div>
+                    <div id="review-slider" class="ti-card rounded-2xl p-4 min-h-[118px] flex flex-col justify-between transition-all">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div id="rev-avatar" class="w-8 h-8 rounded-full bg-[#E50914]/20 border border-[#E50914]/40 text-[#E50914] flex items-center justify-center font-bold text-xs shrink-0">R</div>
+                                <div class="min-w-0">
+                                    <div id="rev-name" class="text-[13.5px] font-bold text-white truncate">Ramesh Choudhary</div>
+                                    <div class="text-[10.5px] text-amber-400 tracking-wider">★★★★★</div>
+                                </div>
+                            </div>
+                            <span id="rev-counter" class="text-[10px] font-semibold text-zinc-500">1 / 10</span>
+                        </div>
+                        <p id="rev-text" class="text-[12.5px] text-zinc-300 leading-relaxed mt-3">"बेहतरीन डिज़ाइन क्वालिटी और समय पर ऑनलाइन डिलीवरी। पूरे इंडिया में भरोसेमंद सर्विस।"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: SERVICES ================= -->
+            <section id="tab-services" class="tab-section space-y-4">
+                <div class="px-0.5">
+                    <h1 class="text-2xl font-extrabold text-white" data-i18n="srv_title">सेवाएँ</h1>
+                    <p class="text-xs text-zinc-400 mt-1" data-i18n="srv_sub">विवरण देखने या ऑर्डर करने के लिए किसी भी सेवा पर टैप करें।</p>
+                </div>
+                <div class="space-y-2.5" id="services-list"></div>
+            </section>
+
+            <!-- ================= TAB 3: GALLERY ================= -->
+            <section id="tab-gallery" class="tab-section space-y-4">
+                <div class="px-0.5">
+                    <h1 class="text-2xl font-extrabold text-white" data-i18n="gal_title">गैलरी</h1>
+                    <p class="text-xs text-zinc-400 mt-1" data-i18n="gal_sub">सैंपल डिज़ाइन कलेक्शन। बड़ा देखने के लिए टैप करें।</p>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="filterGallery('all', this)" class="gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#E50914] text-white text-xs font-semibold cursor-pointer" data-i18n="f_all">All</button>
+                    <button type="button" onclick="filterGallery('Logos', this)" class="gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer" data-i18n="f_logos">Logos</button>
+                    <button type="button" onclick="filterGallery('Posters', this)" class="gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer" data-i18n="f_posters">Posters</button>
+                    <button type="button" onclick="filterGallery('Wedding', this)" class="gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer" data-i18n="f_wedding">Wedding</button>
+                    <button type="button" onclick="filterGallery('Branding', this)" class="gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer" data-i18n="f_branding">Branding</button>
+                </div>
+
+                <!-- 2-Column Showcase Grid -->
+                <div class="grid grid-cols-2 gap-3" id="gallery-grid"></div>
+            </section>
+
+            <!-- ================= TAB 4: ORDER ================= -->
+            <section id="tab-order" class="tab-section space-y-4">
+                <div class="px-0.5">
+                    <h1 class="text-2xl font-extrabold text-white" data-i18n="ord_title">नया ऑर्डर</h1>
+                    <p class="text-xs text-zinc-400 mt-1" data-i18n="ord_sub">विवरण भरें और सीधे WhatsApp पर भेजें।</p>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="ti-card rounded-2xl p-4 space-y-3.5">
+                    <div>
+                        <label for="order-service" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_service">सेवा चुनें</label>
+                        <select id="order-service" class="w-full px-3.5 py-3 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white focus:outline-none focus:border-[#E50914]">
+                            <option value="Logos">Logos</option>
+                            <option value="Posters">Posters</option>
+                            <option value="Wedding Cards">Wedding Cards</option>
+                            <option value="Reels & Video Editing">Reels & Video Editing</option>
+                            <option value="Visiting Cards">Visiting Cards</option>
+                            <option value="YouTube Thumbnails">YouTube Thumbnails</option>
+                            <option value="Flex & Banners">Flex & Banners</option>
+                            <option value="Photo Editing">Photo Editing</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="order-name" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_name">आपका नाम</label>
+                        <input id="order-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-3 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914]">
+                    </div>
+                    <div>
+                        <label for="order-phone" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_phone">मोबाइल नंबर</label>
+                        <input id="order-phone" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-3.5 py-3 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914]">
+                    </div>
+                    <div>
+                        <label for="order-details" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_details">प्रोजेक्ट विवरण</label>
+                        <textarea id="order-details" rows="4" placeholder="टेक्स्ट, रंग, साइज या अन्य जानकारी लिखें..." class="w-full px-3.5 py-3 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914] resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-[#E50914] hover:bg-[#c80812] text-white font-bold text-sm shadow-[0_8px_20px_rgba(229,9,20,0.35)] transition-all cursor-pointer" data-i18n="btn_send_wa">Send Order on WhatsApp</button>
+                </form>
+
+                <!-- Quick Direct Instagram Button -->
+                <button type="button" onclick="handleContactClick('instagram')" class="w-full ti-card rounded-2xl px-4 py-3.5 flex items-center justify-between hover:bg-zinc-900/80 transition-colors cursor-pointer text-left">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-600 via-pink-600 to-amber-500 flex items-center justify-center text-white shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-sm font-bold text-white truncate" data-i18n="quick_insta">इंस्टाग्राम पर जुड़ें</div>
+                            <div class="text-[11px] text-zinc-400 truncate" data-i18n="quick_insta_sub">Instagram</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 text-xs font-bold shrink-0">Open ↗</span>
+                </button>
+            </section>
+
+            <!-- ================= TAB 5: PROFILE ================= -->
+            <section id="tab-profile" class="tab-section space-y-5">
+                <div class="px-0.5">
+                    <h1 class="text-2xl font-extrabold text-white" data-i18n="prof_title">कस्टमर प्रोफ़ाइल</h1>
+                    <p class="text-xs text-zinc-400 mt-1" data-i18n="prof_sub">आपकी जानकारी सिर्फ़ इसी डिवाइस पर सेव रहती है।</p>
+                </div>
+
+                <!-- Customer Avatar & Details Card -->
+                <div class="ti-card rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-[#E50914]/20 border border-[#E50914]/40 text-[#E50914] flex items-center justify-center font-black text-xl shrink-0">C</div>
+                            <div class="min-w-0">
+                                <div id="prof-name-display" class="text-[17px] font-extrabold text-white truncate">Guest Customer</div>
+                                <div id="prof-contact-display" class="text-xs text-zinc-400 mt-0.5 truncate">+91 —</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="toggleProfileEdit()" class="shrink-0 px-3.5 py-2 rounded-xl bg-zinc-900 border border-[#27272A] text-xs font-semibold text-zinc-200 cursor-pointer" data-i18n="btn_edit">Edit</button>
+                    </div>
+
+                    <form id="prof-edit-form" onsubmit="saveProfile(event)" class="hidden pt-4 border-t border-[#27272A] space-y-3">
+                        <div>
+                            <label for="prof-name-input" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_name">आपका नाम</label>
+                            <input id="prof-name-input" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914]">
+                        </div>
+                        <div>
+                            <label for="prof-contact-input" class="block text-[11px] font-semibold text-zinc-400 mb-1" data-i18n="lbl_phone_email">मोबाइल नंबर / ईमेल</label>
+                            <input id="prof-contact-input" type="text" required placeholder="+91 XXXXX XXXXX / email" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-[#27272A] text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914]">
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#E50914] text-white text-xs font-bold cursor-pointer" data-i18n="btn_save">Save Profile</button>
+                            <button type="button" onclick="toggleProfileEdit(false)" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer" data-i18n="btn_cancel">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Strictly Separated My Orders Section -->
+                <section aria-labelledby="orders-section-heading" class="space-y-2.5">
+                    <div class="flex items-center justify-between px-0.5">
+                        <h2 id="orders-section-heading" class="text-[17px] font-bold text-white" data-i18n="orders_title">मेरे ऑर्डर</h2>
+                        <span class="text-[10.5px] font-medium text-zinc-500" data-i18n="orders_local_hint">इस डिवाइस पर सेव हिस्ट्री</span>
+                    </div>
+
+                    <button type="button"
+                            id="orders-drawer-toggle"
+                            onclick="toggleOrdersDrawer()"
+                            aria-expanded="false"
+                            aria-controls="customer-orders-drawer"
+                            class="w-full ti-card rounded-3xl px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-zinc-900/70 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="receipt-icon-box w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                    <path d="M5 3h14v18l-2.3-1.4L14.3 21 12 19.6 9.7 21l-2.4-1.4L5 21V3z" fill="#BAE6FD" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="8.5" r="1.4" fill="#0284C7"/>
+                                    <path d="M8.5 12.5h7M8.5 15.2h5" stroke="#0369A1" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-[16px] font-extrabold text-white leading-tight truncate" data-i18n="orders_title">मेरे ऑर्डर</div>
+                                <div class="text-[12px] text-zinc-400 mt-0.5 truncate" data-i18n="orders_sub">सेव किए गए ऑर्डर देखें</div>
+                            </div>
+                        </div>
+                        <span id="orders-count-badge" class="shrink-0 min-w-[36px] px-3 py-1 rounded-full bg-[#E50914] text-white text-xs font-extrabold text-center shadow-[0_4px_14px_rgba(229,9,20,0.4)]">0</span>
+                    </button>
+
+                    <div id="customer-orders-drawer" class="hidden space-y-2.5 pt-1">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="ti-card rounded-2xl px-3 py-2.5 text-center">
+                                <div id="orders-stat-total" class="text-base font-extrabold text-white leading-none">0</div>
+                                <div class="text-[10px] text-zinc-400 mt-1" data-i18n="orders_stat_total">Total</div>
+                            </div>
+                            <div class="ti-card rounded-2xl px-3 py-2.5 text-center">
+                                <div id="orders-stat-pending" class="text-base font-extrabold text-amber-400 leading-none">0</div>
+                                <div class="text-[10px] text-zinc-400 mt-1" data-i18n="orders_stat_pending">Pending</div>
+                            </div>
+                            <div class="ti-card rounded-2xl px-3 py-2.5 text-center">
+                                <div id="orders-stat-completed" class="text-base font-extrabold text-emerald-400 leading-none">0</div>
+                                <div class="text-[10px] text-zinc-400 mt-1" data-i18n="orders_stat_completed">Completed</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 px-0.5">
+                            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                                <button type="button" onclick="setOrderFilter('all', this)" data-order-filter="all" class="order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#E50914] text-white text-[10.5px] font-bold cursor-pointer" data-i18n="orders_filter_all">All</button>
+                                <button type="button" onclick="setOrderFilter('pending', this)" data-order-filter="pending" class="order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-[10.5px] font-semibold cursor-pointer" data-i18n="orders_filter_pending">Pending</button>
+                                <button type="button" onclick="setOrderFilter('completed', this)" data-order-filter="completed" class="order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-[10.5px] font-semibold cursor-pointer" data-i18n="orders_filter_completed">Completed</button>
+                                <button type="button" onclick="setOrderFilter('offer', this)" data-order-filter="offer" class="order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-[10.5px] font-semibold cursor-pointer" data-i18n="orders_filter_offer">Offer</button>
+                            </div>
+                            <button type="button" id="orders-clear-btn" onclick="requestClearCustomerOrders()" class="hidden shrink-0 text-[11px] font-semibold text-rose-400 hover:text-rose-300 cursor-pointer" data-i18n="orders_clear_all">Clear All</button>
+                        </div>
+
+                        <div id="orders-clear-confirm" class="hidden ti-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 border-rose-500/40 bg-rose-950/20">
+                            <span class="text-[11px] font-semibold text-rose-200" data-i18n="orders_clear_confirm_msg">सभी सेव ऑर्डर हटाएं?</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="clearCustomerOrders()" class="px-2.5 py-1 rounded-lg bg-[#E50914] text-white text-[10.5px] font-bold cursor-pointer" data-i18n="orders_clear_yes">हाँ, हटाएं</button>
+                                <button type="button" onclick="cancelClearCustomerOrders()" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-[#27272A] text-zinc-300 text-[10.5px] font-semibold cursor-pointer" data-i18n="btn_cancel">रद्द करें</button>
+                            </div>
+                        </div>
+
+                        <div id="customer-orders-list" class="space-y-2.5"></div>
+                    </div>
+                </section>
+
+                <!-- Horizontal Divider -->
+                <div class="border-t border-[#27272A]/90 my-1"></div>
+
+                <!-- Contact Us 8-Tile Grid (Identical <button> markup & ↗ pill) -->
+                <section aria-labelledby="contact-section-heading" class="space-y-3 pt-1">
+                    <div class="px-0.5">
+                        <h2 id="contact-section-heading" class="text-[17px] font-bold text-white" data-i18n="contact_title">Contact Us</h2>
+                        <p class="text-[11.5px] text-zinc-400 mt-0.5" data-i18n="contact_sub">सीधे जुड़ने के लिए किसी भी माध्यम पर टैप करें।</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="handleContactClick('whatsapp')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_whatsapp">WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('call')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_call">Call Us</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('email')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_email">Email Us</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('website')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_website">Website</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('instagram')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_instagram">Instagram</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('facebook')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_facebook">Facebook</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('twitter')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-zinc-500/15 border border-zinc-500/30 text-zinc-200 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_twitter">Twitter</span>
+                        </button>
+                        <button type="button" onclick="handleContactClick('youtube')" class="ti-card rounded-2xl p-3.5 flex items-center gap-3 hover:bg-zinc-900/80 active:scale-[0.975] transition-all cursor-pointer text-left">
+                            <span class="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 text-red-500 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+                            </span>
+                            <span class="text-xs font-bold text-white truncate" data-i18n="link_youtube">YouTube</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Founder Credit -->
+                <footer class="text-center pt-2 pb-2 text-[11px] text-zinc-500">
+                    Founder: Bajrang Jakhar (बजरंग जाखड़) • All India Online Service
+                </footer>
+            </section>
+        </main>
+
+        <!-- Service Bottom Sheet Modal -->
+        <div id="service-sheet" class="modal-overlay fixed inset-0 z-50 items-end justify-center bg-black/70 backdrop-blur-sm" onclick="closeServiceSheet()">
+            <div class="modal-panel sheet-animate w-full max-w-[460px] bg-[#141418] border-t border-[#27272A] rounded-t-3xl p-5 space-y-4" onclick="event.stopPropagation()">
+                <div class="w-10 h-1 rounded-full bg-zinc-700 mx-auto"></div>
+                <div class="flex items-center gap-3.5">
+                    <div id="sheet-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-rose-900 text-white flex items-center justify-center text-xl font-bold shrink-0">✦</div>
+                    <div class="min-w-0">
+                        <h3 id="sheet-title" class="text-lg font-extrabold text-white">Logos</h3>
+                        <p id="sheet-sub" class="text-xs text-zinc-400">3D & Minimal Brand Identity</p>
+                    </div>
+                </div>
+                <p id="sheet-desc" class="text-[13px] text-zinc-300 leading-relaxed"></p>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" id="sheet-order-btn" class="flex-1 py-3 rounded-xl bg-[#E50914] text-white font-bold text-sm cursor-pointer" data-i18n="cta_order_this">Order This Service</button>
+                    <button type="button" onclick="closeServiceSheet()" class="px-5 py-3 rounded-xl bg-zinc-900 border border-[#27272A] text-zinc-300 font-semibold text-sm cursor-pointer" data-i18n="btn_close">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Lightbox Modal -->
+        <div id="gallery-lightbox" class="modal-overlay fixed inset-0 z-50 items-center justify-center p-4 bg-black/85 backdrop-blur-md" onclick="closeLightbox()">
+            <div class="modal-panel w-full max-w-[400px] ti-card rounded-3xl overflow-hidden" onclick="event.stopPropagation()">
+                <div id="lb-bg" class="h-64 bg-gradient-to-br from-red-600 to-zinc-900 p-5 flex flex-col justify-between text-white">
+                    <div class="flex items-center justify-between">
+                        <span id="lb-cat" class="px-3 py-1 rounded-full bg-black/40 text-[10px] font-bold uppercase tracking-wider">Logos</span>
+                        <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="w-8 h-8 rounded-full bg-black/40 text-white font-bold text-sm cursor-pointer">✕</button>
+                    </div>
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <h3 id="lb-title" class="text-xl font-extrabold">Apex 3D Logo</h3>
+                            <p class="text-xs text-white/80 mt-0.5">VBM GRAPHICS • All India Online Service</p>
+                        </div>
+                        <span id="lb-icon" class="text-4xl opacity-85">✦</span>
+                    </div>
+                </div>
+                <div class="p-4 flex gap-2.5">
+                    <button type="button" id="lb-order-btn" class="flex-1 py-3 rounded-xl bg-[#E50914] text-white font-bold text-sm cursor-pointer" data-i18n="cta_similar">Order Similar Design</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dismissible Session Offer Pop-up Modal (3000ms once per session) -->
+        <div id="offer-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="closeOfferModal()">
+            <div ontouchstart="onOfferModalTouchStart(event)"
+                 ontouchend="onOfferModalTouchEnd(event)"
+                 class="modal-panel w-full max-w-[380px] ti-card rounded-2xl overflow-hidden border-[#3F3F46] shadow-2xl"
+                 onclick="event.stopPropagation()">
+                <div class="px-4 py-3 bg-gradient-to-r from-[#220B0E] via-[#141418] to-[#111114] flex items-center justify-between gap-2 border-b border-[#27272A]">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="modal-offer-tag" class="shrink-0 px-2 py-0.5 rounded-full bg-[#E50914] text-white text-[9.5px] font-extrabold uppercase">NEW YEAR</span>
+                        <span id="modal-offer-counter" class="text-[10.5px] font-semibold text-zinc-400">1 / 10</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="stepOfferModal(-1)" aria-label="Previous offer" class="w-6 h-6 rounded-md bg-zinc-900 border border-[#27272A] text-xs font-bold text-zinc-200 cursor-pointer">‹</button>
+                        <button type="button" onclick="stepOfferModal(1)" aria-label="Next offer" class="w-6 h-6 rounded-md bg-zinc-900 border border-[#27272A] text-xs font-bold text-zinc-200 cursor-pointer">›</button>
+                        <button type="button" onclick="closeOfferModal()" aria-label="Close offer modal" class="w-6 h-6 rounded-md bg-zinc-900 border border-[#27272A] text-xs font-bold text-zinc-200 cursor-pointer">✕</button>
+                    </div>
+                </div>
+                <div class="p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="modal-offer-icon" class="w-9 h-9 rounded-xl bg-[#E50914]/20 border border-[#E50914]/40 text-[#E50914] flex items-center justify-center text-xs font-black shrink-0">%</div>
+                            <h3 id="modal-offer-title" class="text-[15px] font-extrabold text-white leading-snug">Flat 10% OFF</h3>
+                        </div>
+                        <span id="modal-offer-badge" class="shrink-0 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[9.5px] font-extrabold uppercase tracking-wide">POPULAR</span>
+                    </div>
+                    <p id="modal-offer-desc" class="text-[12px] text-zinc-300 leading-snug"></p>
+                    <p id="modal-offer-rule" class="text-[11px] text-zinc-400"></p>
+                    <div class="pt-1 flex items-center justify-between gap-2">
+                        <button type="button" id="modal-offer-copy-btn" onclick="copyCurrentOfferCode()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-[#27272A] text-[11px] font-semibold text-zinc-200 transition-colors cursor-pointer" data-i18n="offer_copy_apply">Copy Code / Apply</button>
+                        <span id="modal-offer-toast" class="text-[11px] font-semibold text-emerald-400 opacity-0 transition-opacity"></span>
+                    </div>
+                </div>
+                <div class="px-4 py-3 flex gap-2 bg-[#0D0D10] border-t border-[#27272A]">
+                    <button type="button" id="modal-offer-order-btn" class="flex-1 py-2.5 rounded-xl bg-[#E50914] hover:bg-[#c80812] text-white font-bold text-xs cursor-pointer" data-i18n="offer_order_btn">Order with Offer</button>
+                    <button type="button" onclick="closeOfferModal()" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-[#27272A] text-zinc-300 font-semibold text-xs cursor-pointer" data-i18n="offer_dismiss">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Call / Email Fallback Modal -->
+        <div id="contact-fallback-modal" class="modal-overlay fixed inset-0 z-50 items-end sm:items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeContactFallback()">
+            <div class="modal-panel sheet-animate w-full max-w-[390px] bg-[#141418] border border-[#27272A] rounded-3xl p-5 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span id="contact-fb-badge" class="inline-flex px-2.5 py-0.5 rounded-full bg-[#E50914]/15 border border-[#E50914]/35 text-[#E50914] text-[10px] font-extrabold uppercase">DIRECT CONTACT</span>
+                        <h3 id="contact-fb-title" class="text-base font-extrabold text-white mt-1.5">Call VBM GRAPHICS</h3>
+                        <p class="text-xs text-zinc-400 mt-0.5">यदि ब्राउज़र में ऐप नहीं खुल रहा है, तो नीचे से कॉपी या ओपन करें।</p>
+                    </div>
+                    <button type="button" onclick="closeContactFallback()" aria-label="Close contact sheet" class="w-8 h-8 rounded-full bg-zinc-900 border border-[#27272A] text-zinc-300 text-xs font-bold cursor-pointer">✕</button>
+                </div>
+                <div class="rounded-2xl bg-[#09090B] border border-[#27272A] px-4 py-3 flex items-center justify-between gap-2">
+                    <span id="contact-fb-value" class="text-sm font-bold text-white truncate">+91 74259 17117</span>
+                    <button type="button" onclick="copyContactFallbackValue()" class="shrink-0 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">Copy</button>
+                </div>
+                <div class="flex gap-2.5">
+                    <a id="contact-sheet-action" href="tel:+917425917117" target="_top" rel="noopener" class="flex-1 py-3 rounded-xl bg-[#E50914] hover:bg-[#c80812] text-white font-bold text-xs text-center transition-colors">Open Now ↗</a>
+                    <button type="button" onclick="closeContactFallback()" class="px-4 py-3 rounded-xl bg-zinc-900 border border-[#27272A] text-zinc-300 font-semibold text-xs cursor-pointer">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Confirmation Toast -->
+        <div id="app-toast" role="status" aria-live="polite" class="app-toast px-4 py-2 rounded-full bg-[#18181B] border border-[#E50914]/50 text-white text-xs font-semibold shadow-xl"></div>
+
+        <!-- Floating Frosted-Glass Bottom Navigation Bar (5 Tabs) -->
+        <nav class="fixed sm:sticky bottom-3 left-0 right-0 z-30 flex justify-center px-3 pointer-events-none">
+            <div class="pointer-events-auto w-full max-w-[436px] glass-bar rounded-3xl px-1.5 py-2 flex items-center justify-around shadow-[0_12px_36px_rgba(0,0,0,0.75)]">
+                <button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1 text-[#E50914] transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10l-9-7z"/></svg>
+                    <span class="text-[9.5px] font-semibold" data-i18n="nav_home">Home</span>
+                </button>
+                <button type="button" onclick="switchTab('services')" data-tab="services" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1 text-zinc-400 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span class="text-[9.5px] font-semibold" data-i18n="nav_services">Services</span>
+                </button>
+                <button type="button" onclick="switchTab('gallery')" data-tab="gallery" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1 text-zinc-400 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span class="text-[9.5px] font-semibold" data-i18n="nav_gallery">Gallery</span>
+                </button>
+                <button type="button" onclick="switchTab('order')" data-tab="order" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1 text-zinc-400 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="text-[9.5px] font-semibold" data-i18n="nav_order">Order</span>
+                </button>
+                <button type="button" onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-1 px-2.5 py-1 text-zinc-400 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                    <span class="text-[9.5px] font-semibold" data-i18n="nav_profile">Profile</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        const WA_NUMBER = '917425917117';
+
+        // Safe in-memory fallback when Web Storage is restricted
+        const memoryStore = new Map();
+        function getStorage(kind) {
+            try {
+                const s = window[kind];
+                const k = '__vbm_test__';
+                s.setItem(k, '1');
+                s.removeItem(k);
+                return s;
+            } catch (e) {
+                return null;
+            }
+        }
+        function safeStorageGet(kind, key) {
+            const s = getStorage(kind);
+            if (s) {
+                try { return s.getItem(key); } catch (e) {}
+            }
+            return memoryStore.has(kind + ':' + key) ? memoryStore.get(kind + ':' + key) : null;
+        }
+        function safeStorageSet(kind, key, val) {
+            const s = getStorage(kind);
+            if (s) {
+                try { s.setItem(key, String(val)); return; } catch (e) {}
+            }
+            memoryStore.set(kind + ':' + key, String(val));
+        }
+        function byId(id) {
+            try { return document.getElementById(id); } catch (e) { return null; }
+        }
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        const services = [
+            { name: 'Logos', sub: '3D & Minimal Brand Identity', desc: 'High-resolution custom logo concepts with transparent PNG, vector source files, and quick revisions.', color: 'from-red-600 to-rose-900', icon: '✦' },
+            { name: 'Posters', sub: 'Campaign, Studio & Festival HD', desc: 'Eye-catching social media, campaign, coaching, and festival creatives designed for maximum reach.', color: 'from-amber-500 to-orange-800', icon: '▣' },
+            { name: 'Wedding Cards', sub: 'Royal E-Cards & Video Invites', desc: 'Elegant digital wedding invitations, save-the-date cards, and animated video invites.', color: 'from-rose-500 to-pink-900', icon: '♥' },
+            { name: 'Reels & Video Editing', sub: 'Promo & Beat-Sync Edits', desc: 'Smooth transitions, dynamic captions, and beat-synced edits for Instagram Reels & Shorts.', color: 'from-purple-600 to-indigo-900', icon: '▶' },
+            { name: 'Visiting Cards', sub: 'Modern Digital Business Cards', desc: 'Clean single or double-sided digital business cards with sharp brand identity.', color: 'from-zinc-600 to-zinc-800', icon: '▤' },
+            { name: 'YouTube Thumbnails', sub: 'High-CTR Bold Thumbnails', desc: 'Scroll-stopping thumbnails crafted to boost click-through rates and channel growth.', color: 'from-red-500 to-red-900', icon: '◈' },
+            { name: 'Flex & Banners', sub: 'Stage Backdrops & Event Banners', desc: 'Wide-format digital backdrops, social covers, and event banners with sharp typography.', color: 'from-emerald-600 to-teal-900', icon: '⬡' },
+            { name: 'Photo Editing', sub: 'Retouching & Color Grading', desc: 'Professional skin retouching, background replacement, and cinematic color grading.', color: 'from-sky-500 to-blue-900', icon: '◎' }
+        ];
+
+        const gallery = [
+            { title: 'Apex 3D Logo', cat: 'Logos', service: 'Logos', grad: 'from-red-600 via-rose-800 to-zinc-900', icon: '✦' },
+            { title: 'Studio Monogram', cat: 'Logos', service: 'Logos', grad: 'from-zinc-600 via-zinc-800 to-black', icon: '◈' },
+            { title: 'Campaign HD Poster', cat: 'Posters', service: 'Posters', grad: 'from-amber-500 via-orange-700 to-zinc-900', icon: '▣' },
+            { title: 'Festival Greeting', cat: 'Posters', service: 'Posters', grad: 'from-emerald-600 via-teal-800 to-zinc-900', icon: '⬡' },
+            { title: 'Royal Wedding Invite', cat: 'Wedding', service: 'Wedding Cards', grad: 'from-rose-500 via-pink-800 to-zinc-900', icon: '♥' },
+            { title: 'Brand Identity Kit', cat: 'Branding', service: 'Visiting Cards', grad: 'from-purple-600 via-indigo-800 to-zinc-900', icon: '◆' }
+        ];
+
+        const reviews = [
+            { name: 'Ramesh Choudhary', text: 'बेहतरीन डिज़ाइन क्वालिटी और समय पर ऑनलाइन डिलीवरी। पूरे इंडिया में भरोसेमंद सर्विस।' },
+            { name: 'Suresh Bishnoi', text: 'Logo aur poster ka kaam bahut hi premium tha. Fast response on WhatsApp!' },
+            { name: 'Kavita Sharma', text: 'Royal wedding e-card sabko bahut pasand aaya. Clean finishing and quick edits.' },
+            { name: 'Mahendra Singh', text: 'Our coaching institute creatives look super professional now. Highly recommended!' },
+            { name: 'Anil Kumar', text: 'Reels editing aur YouTube thumbnail ke liye best online graphic design service.' },
+            { name: 'Priya Verma', text: '100% satisfied with the branding kit. 4.9 rating truly deserved.' },
+            { name: 'Deepak Suthar', text: 'Quick turnaround aur exact revisions. Zero hassle on WhatsApp.' },
+            { name: 'Neha Rathore', text: 'Festival campaign visuals boosted engagement across our page.' },
+            { name: 'Vikram Jangid', text: 'Clean typography and bold dark-theme thumbnails every time.' },
+            { name: 'Pooja Tiwari', text: 'Trusted All India team with polite support and crisp delivery.' }
+        ];
+
+        const offers = [
+            {
+                tag: { hi: 'NEW YEAR SPECIAL', en: 'NEW YEAR SPECIAL', hinglish: 'NEW YEAR SPECIAL' },
+                badge: { hi: 'लोकप्रिय', en: 'POPULAR', hinglish: 'POPULAR' },
+                code: 'VBMNY10',
+                title: { hi: 'Flat 10% OFF', en: 'Flat 10% OFF', hinglish: 'Flat 10% OFF' },
+                sub: { hi: 'सभी डिज़ाइन पर सीधा डिस्काउंट', en: 'Instant discount on all designs', hinglish: 'Sabhi designs par seedha discount' },
+                rule: { hi: 'कस्टम डिज़ाइन व ब्रांडिंग पर लागू', en: 'Custom & branding orders', hinglish: 'Custom & branding orders' },
+                desc: { hi: 'कस्टम डिज़ाइन और ब्रांडिंग ऑर्डर पर 10% की छूट।', en: '10% off on custom designs and branding.', hinglish: 'Custom design aur branding par 10% off.' },
+                service: 'Logos', icon: '%'
+            },
+            {
+                tag: { hi: '2ND ORDER', en: '2ND ORDER', hinglish: '2ND ORDER' },
+                badge: { hi: 'बेस्ट वैल्यू', en: 'BEST VALUE', hinglish: 'BEST VALUE' },
+                code: 'VBM2ND',
+                title: { hi: 'दूसरे ऑर्डर पर डिस्काउंट', en: '2nd Order Discount', hinglish: '2nd Order Discount' },
+                sub: { hi: 'पहले ऑर्डर के बाद विशेष छूट', en: 'Special savings after 1st order', hinglish: '1st order ke baad special off' },
+                rule: { hi: 'पहले ऑर्डर के पूरे भुगतान के बाद', en: 'After full 1st-order payment', hinglish: '1st order full payment ke baad' },
+                desc: { hi: 'पहले ऑर्डर के पूरे भुगतान के बाद अगले ऑर्डर पर छूट।', en: 'Special discount after full 1st-order payment.', hinglish: 'First order full payment ke baad discount.' },
+                service: 'Visiting Cards', icon: '2×'
+            },
+            {
+                tag: { hi: 'INVITES', en: 'INVITES', hinglish: 'INVITES' },
+                badge: { hi: 'फ़्री बोनस', en: 'FREE BONUS', hinglish: 'FREE BONUS' },
+                code: 'VBMLOGO',
+                title: { hi: 'Free Studio Logo', en: 'Free Studio Logo', hinglish: 'Free Studio Logo' },
+                sub: { hi: 'इनविटेशन वीडियो के साथ लोगो फ़्री', en: 'Complimentary with invite videos', hinglish: 'Invitation videos ke saath free' },
+                rule: { hi: 'स्टूडियो इनविटेशन वीडियो पर', en: 'With studio invitation videos', hinglish: 'Studio invitation videos ke saath' },
+                desc: { hi: 'स्टूडियो इनविटेशन वीडियो के साथ लोगो बिल्कुल फ़्री।', en: 'Complimentary studio logo with invitation videos.', hinglish: 'Invitation videos ke saath logo free.' },
+                service: 'Wedding Cards', icon: '♥'
+            },
+            {
+                tag: { hi: '5+1 FREE', en: '5+1 FREE', hinglish: '5+1 FREE' },
+                badge: { hi: 'फ़्री बोनस', en: 'FREE BONUS', hinglish: 'FREE BONUS' },
+                code: 'VBM5P1',
+                title: { hi: 'Buy 5 Get 1 Free', en: 'Buy 5 Get 1 Free', hinglish: 'Buy 5 Get 1 Free' },
+                sub: { hi: '5 फ़ेस्टिवल पोस्टर पर 1 फ़्री', en: '1 free on 5 festival posters', hinglish: '5 festival posters par 1 free' },
+                rule: { hi: '5 फ़ेस्टिवल पोस्टर ऑर्डर पर', en: 'On 5 festival posters', hinglish: '5 festival posters par' },
+                desc: { hi: '5 फ़ेस्टिवल पोस्टर ऑर्डर करें और 1 पोस्टर फ़्री पाएं।', en: 'Order 5 festival posters, get 1 free.', hinglish: '5 festival posters par 1 free.' },
+                service: 'Posters', icon: '5+1'
+            },
+            {
+                tag: { hi: '50% OFF', en: '50% OFF', hinglish: '50% OFF' },
+                badge: { hi: '50% छूट', en: '50% OFF', hinglish: '50% OFF' },
+                code: 'VBM50',
+                title: { hi: '50% Poster Deal', en: '50% Poster Deal', hinglish: '50% Poster Deal' },
+                sub: { hi: '10 या 1 पोस्टर डील पर 50% छूट', en: 'Eligible 10 or 1 poster deal', hinglish: '10 ya 1 poster deal par 50% off' },
+                rule: { hi: 'चयनित पोस्टर डील पर लागू', en: 'Eligible 10 or 1 poster deal', hinglish: 'Eligible 10 ya 1 poster deal' },
+                desc: { hi: 'चयनित 10 पोस्टर या 1 पोस्टर डील पर 50% छूट।', en: '50% off eligible 10-poster or 1-poster deal.', hinglish: '10 ya 1 poster deal par 50% off.' },
+                service: 'Posters', icon: '50%'
+            },
+            {
+                tag: { hi: 'REFER ₹20', en: 'REFER ₹20', hinglish: 'REFER ₹20' },
+                badge: { hi: 'रेफ़रल', en: 'REFER & SAVE', hinglish: 'REFER & SAVE' },
+                code: 'VBMREF20',
+                title: { hi: 'Refer & Save ₹20', en: 'Refer & Save ₹20', hinglish: 'Refer & Save ₹20' },
+                sub: { hi: 'दोस्त को रेफ़र करें, ₹20 बचाएं', en: '₹20 off confirmed referrals', hinglish: 'Friend refer karein, ₹20 bachayein' },
+                rule: { hi: 'कन्फ़र्म रेफ़रल पर लागू', en: 'On confirmed referral', hinglish: 'Confirmed referral par' },
+                desc: { hi: 'दोस्त को रेफ़र करें और अगले ऑर्डर पर ₹20 बचाएं।', en: '₹20 off your next confirmed referral order.', hinglish: 'Friend refer karein aur ₹20 off paayein.' },
+                service: 'Logos', icon: '₹20'
+            },
+            {
+                tag: { hi: 'COMBO 10%', en: 'COMBO 10%', hinglish: 'COMBO 10%' },
+                badge: { hi: 'बेस्ट वैल्यू', en: 'BEST VALUE', hinglish: 'BEST VALUE' },
+                code: 'VBMCOMBO',
+                title: { hi: 'Combo Pack 10% OFF', en: 'Combo Pack 10% OFF', hinglish: 'Combo Pack 10% OFF' },
+                sub: { hi: '2+ सेवाओं के बंडल पर बचत', en: 'Bundle 2+ services & save', hinglish: '2+ services bundle par bachat' },
+                rule: { hi: '2+ सेवाओं के बंडल पर', en: '2+ services bundle', hinglish: '2+ services bundle' },
+                desc: { hi: 'कॉम्बो बंडल ऑर्डर पर 10% की सीधी छूट।', en: '10% off combined service bundles.', hinglish: 'Combo pack par 10% off.' },
+                service: 'Visiting Cards', icon: '★'
+            },
+            {
+                tag: { hi: 'THUMBS 80%', en: 'THUMBS 80%', hinglish: 'THUMBS 80%' },
+                badge: { hi: '80% छूट', en: '80% OFF', hinglish: '80% OFF' },
+                code: 'VBMYT80',
+                title: { hi: '80% Off 1 Thumbnail', en: '80% Off 1 Thumbnail', hinglish: '80% Off 1 Thumbnail' },
+                sub: { hi: '5 थंबनेल पैक में 1 पर भारी छूट', en: 'With 5-thumbnail pack', hinglish: '5 thumbnails pack ke saath' },
+                rule: { hi: '5 थंबनेल पैक के साथ', en: 'With 5-thumbnail pack', hinglish: '5 thumbnails pack ke saath' },
+                desc: { hi: '5 YouTube थंबनेल में से 1 पर 80% छूट।', en: '80% off 1 thumbnail in a 5-pack.', hinglish: '5 mein se 1 thumbnail par 80% off.' },
+                service: 'YouTube Thumbnails', icon: '80%'
+            },
+            {
+                tag: { hi: 'REELS + 80%', en: 'REELS + 80%', hinglish: 'REELS + 80%' },
+                badge: { hi: '80% छूट', en: '80% OFF', hinglish: '80% OFF' },
+                code: 'VBMREEL80',
+                title: { hi: '80% Off 1 Post', en: '80% Off 1 Post', hinglish: '80% Off 1 Post' },
+                sub: { hi: '2 बर्थडे रील्स के साथ 1 पोस्ट पर छूट', en: 'With 2 birthday reels', hinglish: '2 birthday reels ke saath' },
+                rule: { hi: '2 बर्थडे रील्स के साथ', en: 'With 2 birthday reels', hinglish: '2 birthday reels ke saath' },
+                desc: { hi: '2 बर्थडे रील्स एडिट के साथ 1 सोशल पोस्ट पर 80% छूट।', en: '80% off 1 post with 2 birthday reels.', hinglish: '2 birthday reels ke saath 1 post par 80% off.' },
+                service: 'Reels & Video Editing', icon: '▶'
+            },
+            {
+                tag: { hi: 'REVIEW VIP', en: 'REVIEW VIP', hinglish: 'REVIEW VIP' },
+                badge: { hi: 'सरप्राइज़', en: 'SURPRISE', hinglish: 'SURPRISE' },
+                code: 'VBMRVW',
+                title: { hi: 'Review Surprise Off', en: 'Review Surprise Off', hinglish: 'Review Surprise Off' },
+                sub: { hi: 'रिव्यू शेयर करने पर सरप्राइज़ छूट', en: 'Surprise reward on review', hinglish: 'Review share karne par surprise off' },
+                rule: { hi: 'सत्यापित Google रिव्यू के बाद', en: 'After verified Google review', hinglish: 'Verified Google review ke baad' },
+                desc: { hi: 'अपना रिव्यू साझा करें और अगले ऑर्डर पर सरप्राइज़ छूट पाएं।', en: 'Share your review for a surprise discount.', hinglish: 'Review share karein aur surprise off paayein.' },
+                service: 'Photo Editing', icon: '★'
+            }
+        ];
+
+        const i18n = {
+            hi: {
+                subtitle: 'All India Online Service', hero_badge: 'All India Online Service',
+                hero_tagline: 'हर विचार को दें एक नई पहचान।',
+                hero_desc: 'प्रीमियम लोगो, पोस्टर, शादी कार्ड, रील्स एडिटिंग और ब्रांडिंग — तेज़ ऑनलाइन डिलीवरी।',
+                offer_cta_pill: 'ऑफ़र',
+                offer_order_btn: 'ऑफ़र के साथ ऑर्डर करें', offer_dismiss: 'बंद करें',
+                offer_copy_apply: 'कोड कॉपी / लागू करें', offer_copied_toast: 'कोड कॉपी व लागू हो गया!',
+                cta_order: 'ऑर्डर करें', cta_gallery: 'गैलरी',
+                kpi_projects: 'प्रोजेक्ट्स', kpi_clients: 'क्लाइंट्स', kpi_exp: 'साल अनुभव', kpi_rating: 'Google रेटिंग',
+                sec_services: 'प्रमुख सेवाएँ', sec_reviews: 'Google रिव्यू', see_all: 'सभी देखें →',
+                srv_title: 'सेवाएँ', srv_sub: 'विवरण देखने या ऑर्डर करने के लिए किसी भी सेवा पर टैप करें।',
+                gal_title: 'गैलरी', gal_sub: 'सैंपल डिज़ाइन कलेक्शन। बड़ा देखने के लिए टैप करें।',
+                f_all: 'सभी', f_logos: 'लोगो', f_posters: 'पोस्टर', f_wedding: 'शादी कार्ड', f_branding: 'ब्रांडिंग',
+                ord_title: 'नया ऑर्डर', ord_sub: 'विवरण भरें और सीधे WhatsApp पर भेजें।',
+                lbl_service: 'सेवा चुनें', lbl_name: 'आपका नाम', lbl_phone: 'मोबाइल नंबर',
+                lbl_phone_email: 'मोबाइल नंबर / ईमेल', lbl_details: 'प्रोजेक्ट विवरण',
+                btn_send_wa: 'WhatsApp पर ऑर्डर भेजें', quick_insta: 'इंस्टाग्राम पर जुड़ें', quick_insta_sub: 'Instagram',
+                prof_title: 'कस्टमर प्रोफ़ाइल', prof_sub: 'आपकी जानकारी सिर्फ़ इसी डिवाइस पर सेव रहती है।',
+                btn_edit: 'बदलें', btn_save: 'सेव करें', btn_cancel: 'रद्द करें',
+                orders_title: 'मेरे ऑर्डर', orders_sub: 'सेव किए गए ऑर्डर देखें',
+                orders_local_hint: 'इस डिवाइस पर सेव हिस्ट्री',
+                orders_clear_all: 'सभी हटाएं', orders_clear_confirm_msg: 'सभी सेव ऑर्डर हटाएं?',
+                orders_clear_yes: 'हाँ, हटाएं', orders_cleared_toast: 'सभी ऑर्डर हटा दिए गए',
+                orders_deleted_toast: 'ऑर्डर हटाया गया', orders_copied_toast: 'ऑर्डर समरी कॉपी हुई',
+                orders_status_updated_toast: 'स्टेटस अपडेट हो गया',
+                orders_stat_total: 'कुल', orders_stat_pending: 'Pending', orders_stat_completed: 'Completed',
+                orders_filter_all: 'सभी', orders_filter_pending: 'Pending', orders_filter_completed: 'Completed', orders_filter_offer: 'Offer',
+                orders_empty: 'अभी तक कोई ऑर्डर सेव नहीं है। नया ऑर्डर भेजते ही यहाँ दिखेगा।',
+                orders_filter_empty: 'इस फ़िल्टर में कोई ऑर्डर नहीं मिला।',
+                order_status_pending: 'Pending', order_status_completed: 'Completed',
+                order_mark_complete: 'Complete करें', order_mark_pending: 'Pending करें',
+                order_reorder: 'दोबारा ऑर्डर करें', order_copy_btn: 'कॉपी', order_delete_btn: 'हटाएं', order_no_details: 'कोई अतिरिक्त विवरण नहीं',
+                contact_title: 'संपर्क करें', contact_sub: 'सीधे जुड़ने के लिए किसी भी माध्यम पर टैप करें।',
+                link_whatsapp: 'WhatsApp', link_call: 'कॉल करें', link_email: 'ईमेल करें', link_website: 'वेबसाइट',
+                link_instagram: 'Instagram', link_facebook: 'Facebook', link_twitter: 'Twitter', link_youtube: 'YouTube',
+                cta_order_this: 'यह सेवा ऑर्डर करें', cta_similar: 'ऐसा डिज़ाइन ऑर्डर करें', btn_close: 'बंद करें',
+                nav_home: 'होम', nav_services: 'सेवाएँ', nav_gallery: 'गैलरी', nav_order: 'ऑर्डर', nav_profile: 'प्रोफ़ाइल'
+            },
+            en: {
+                subtitle: 'All India Online Service', hero_badge: 'All India Online Service',
+                hero_tagline: 'Give every idea a bold new identity.',
+                hero_desc: 'Premium logos, posters, wedding cards, reels editing, and branding with fast online delivery.',
+                offer_cta_pill: 'Offer',
+                offer_order_btn: 'Order with Offer', offer_dismiss: 'Close',
+                offer_copy_apply: 'Copy Code / Apply', offer_copied_toast: 'Code copied & applied!',
+                cta_order: 'Order Now', cta_gallery: 'Gallery',
+                kpi_projects: 'Projects', kpi_clients: 'Clients', kpi_exp: 'Years Experience', kpi_rating: 'Google Rating',
+                sec_services: 'Featured Services', sec_reviews: 'Google Reviews', see_all: 'See All →',
+                srv_title: 'Services', srv_sub: 'Tap any service to view details or place an order.',
+                gal_title: 'Gallery', gal_sub: 'Sample design showcase. Tap to preview.',
+                f_all: 'All', f_logos: 'Logos', f_posters: 'Posters', f_wedding: 'Wedding', f_branding: 'Branding',
+                ord_title: 'Place Order', ord_sub: 'Fill details and send instantly on WhatsApp.',
+                lbl_service: 'Select Service', lbl_name: 'Your Name', lbl_phone: 'Phone Number',
+                lbl_phone_email: 'Mobile / Email', lbl_details: 'Project Details',
+                btn_send_wa: 'Send Order on WhatsApp', quick_insta: 'Connect on Instagram', quick_insta_sub: 'Instagram',
+                prof_title: 'Customer Profile', prof_sub: 'Saved locally on your device only.',
+                btn_edit: 'Edit', btn_save: 'Save Profile', btn_cancel: 'Cancel',
+                orders_title: 'My Orders', orders_sub: 'View saved orders',
+                orders_local_hint: 'Saved on this device',
+                orders_clear_all: 'Clear All', orders_clear_confirm_msg: 'Delete all saved orders?',
+                orders_clear_yes: 'Yes, Clear', orders_cleared_toast: 'All saved orders cleared',
+                orders_deleted_toast: 'Order removed', orders_copied_toast: 'Order summary copied',
+                orders_status_updated_toast: 'Order status updated',
+                orders_stat_total: 'Total', orders_stat_pending: 'Pending', orders_stat_completed: 'Completed',
+                orders_filter_all: 'All', orders_filter_pending: 'Pending', orders_filter_completed: 'Completed', orders_filter_offer: 'Offer',
+                orders_empty: 'No saved orders yet. Orders you send will appear here.',
+                orders_filter_empty: 'No orders match this filter.',
+                order_status_pending: 'Pending', order_status_completed: 'Completed',
+                order_mark_complete: 'Mark Complete', order_mark_pending: 'Mark Pending',
+                order_reorder: 'Reorder', order_copy_btn: 'Copy', order_delete_btn: 'Delete', order_no_details: 'No extra details',
+                contact_title: 'Contact Us', contact_sub: 'Tap any option to connect with us directly.',
+                link_whatsapp: 'WhatsApp', link_call: 'Call Us', link_email: 'Email Us', link_website: 'Website',
+                link_instagram: 'Instagram', link_facebook: 'Facebook', link_twitter: 'Twitter', link_youtube: 'YouTube',
+                cta_order_this: 'Order This Service', cta_similar: 'Order Similar Design', btn_close: 'Close',
+                nav_home: 'Home', nav_services: 'Services', nav_gallery: 'Gallery', nav_order: 'Order', nav_profile: 'Profile'
+            },
+            hinglish: {
+                subtitle: 'All India Online Service', hero_badge: 'All India Online Service',
+                hero_tagline: 'Har vichar ko dein ek nayi pehchan.',
+                hero_desc: 'Premium logos, posters, wedding cards, reels editing aur branding — fast online delivery.',
+                offer_cta_pill: 'Offer',
+                offer_order_btn: 'Order with Offer', offer_dismiss: 'Close',
+                offer_copy_apply: 'Copy Code / Apply', offer_copied_toast: 'Code copied & applied!',
+                cta_order: 'Order Karein', cta_gallery: 'Gallery',
+                kpi_projects: 'Projects', kpi_clients: 'Clients', kpi_exp: 'Years Experience', kpi_rating: 'Google Rating',
+                sec_services: 'Top Services', sec_reviews: 'Google Reviews', see_all: 'Sab Dekhein →',
+                srv_title: 'Services', srv_sub: 'Detail dekhne ya order karne ke liye kisi bhi service par tap karein.',
+                gal_title: 'Gallery', gal_sub: 'Sample design collection. Bada dekhne ke liye tap karein.',
+                f_all: 'All', f_logos: 'Logos', f_posters: 'Posters', f_wedding: 'Wedding', f_branding: 'Branding',
+                ord_title: 'Naya Order', ord_sub: 'Details bharein aur seedhe WhatsApp par bhejein.',
+                lbl_service: 'Service Chunein', lbl_name: 'Aapka Naam', lbl_phone: 'Mobile Number',
+                lbl_phone_email: 'Mobile / Email', lbl_details: 'Project Details',
+                btn_send_wa: 'WhatsApp par Order Bhejein', quick_insta: 'Instagram par Judein', quick_insta_sub: 'Instagram',
+                prof_title: 'Customer Profile', prof_sub: 'Aapki details sirf is device par save rehti hain.',
+                btn_edit: 'Edit', btn_save: 'Save Karein', btn_cancel: 'Cancel',
+                orders_title: 'My Orders', orders_sub: 'Saved orders dekhein',
+                orders_local_hint: 'Is device par saved history',
+                orders_clear_all: 'Clear All', orders_clear_confirm_msg: 'Saare saved orders hatayein?',
+                orders_clear_yes: 'Haan, Hatayein', orders_cleared_toast: 'Saare orders clear ho gaye',
+                orders_deleted_toast: 'Order hata diya gaya', orders_copied_toast: 'Order summary copy hui',
+                orders_status_updated_toast: 'Order status update ho gaya',
+                orders_stat_total: 'Total', orders_stat_pending: 'Pending', orders_stat_completed: 'Completed',
+                orders_filter_all: 'All', orders_filter_pending: 'Pending', orders_filter_completed: 'Completed', orders_filter_offer: 'Offer',
+                orders_empty: 'Abhi koi order save nahi hai. Order bhejte hi yahan dikhega.',
+                orders_filter_empty: 'Is filter mein koi order nahi mila.',
+                order_status_pending: 'Pending', order_status_completed: 'Completed',
+                order_mark_complete: 'Complete Karein', order_mark_pending: 'Pending Karein',
+                order_reorder: 'Reorder', order_copy_btn: 'Copy', order_delete_btn: 'Delete', order_no_details: 'Koi extra detail nahi',
+                contact_title: 'Contact Us', contact_sub: 'Seedhe judne ke liye kisi bhi option par tap karein.',
+                link_whatsapp: 'WhatsApp', link_call: 'Call Us', link_email: 'Email Us', link_website: 'Website',
+                link_instagram: 'Instagram', link_facebook: 'Facebook', link_twitter: 'Twitter', link_youtube: 'YouTube',
+                cta_order_this: 'Ye Service Order Karein', cta_similar: 'Aisa Design Order Karein', btn_close: 'Close',
+                nav_home: 'Home', nav_services: 'Services', nav_gallery: 'Gallery', nav_order: 'Order', nav_profile: 'Profile'
+            }
+        };
+
+        let reviewIdx = 0;
+        let offerIdx = 0;
+        let modalOfferIdx = 0;
+        let currentLang = 'hi';
+        let offerPaused = false;
+        let offerTouchStartX = 0;
+        let modalTouchStartX = 0;
+        let sessionOfferTriggered = false;
+        let offerAutoTimer = null;
+        let offerToastTimer = null;
+        let appToastTimer = null;
+        let ordersDrawerOpen = false;
+        let orderFilterMode = 'all';
+        let contactFallbackValue = '+917425917117';
+
+        function showAppToast(message) {
+            const el = byId('app-toast');
+            if (!el || !message) return;
+            el.textContent = message;
+            el.classList.add('is-visible');
+            clearTimeout(appToastTimer);
+            appToastTimer = setTimeout(() => el.classList.remove('is-visible'), 1900);
+        }
+
+        function copyTextSafe(text) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    return;
+                }
+            } catch (e) {}
+            try {
+                const tmp = document.createElement('textarea');
+                tmp.value = text;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+            } catch (e) {}
+        }
+
+        function getOfferText(field, idx = offerIdx) {
+            const item = offers[idx % offers.length];
+            const dict = item && item[field] ? item[field] : {};
+            return dict[currentLang] || dict.en || dict.hi || '';
+        }
+
+        function renderOfferDots() {
+            const dotsEl = byId('offer-dots');
+            if (!dotsEl) return;
+            dotsEl.innerHTML = offers.map((_, i) => {
+                const active = i === offerIdx;
+                return `<span class="${active ? 'w-5 h-1.5 rounded-full bg-[#E50914]' : 'w-1.5 h-1.5 rounded-full bg-zinc-600/80'} transition-all"></span>`;
+            }).join('');
+        }
+
+        function showOffer(idx, animate = true) {
+            offerIdx = ((idx % offers.length) + offers.length) % offers.length;
+            const tagEl = byId('offer-tag');
+            const textEl = byId('offer-text');
+            const subEl = byId('offer-sub');
+            const slideEl = byId('offer-slide-content');
+            if (tagEl) tagEl.textContent = getOfferText('tag', offerIdx);
+            if (textEl) textEl.textContent = getOfferText('title', offerIdx);
+            if (subEl) subEl.textContent = getOfferText('sub', offerIdx);
+            renderOfferDots();
+            if (animate && slideEl) {
+                slideEl.classList.remove('offer-slide-anim');
+                void slideEl.offsetWidth;
+                slideEl.classList.add('offer-slide-anim');
+            }
+        }
+
+        function stopOfferAutoSlide() {
+            if (offerAutoTimer !== null) {
+                clearInterval(offerAutoTimer);
+                offerAutoTimer = null;
+            }
+        }
+
+        function startOfferAutoSlide() {
+            stopOfferAutoSlide();
+            offerAutoTimer = setInterval(() => {
+                if (offerPaused || document.hidden) return;
+                const homeTab = byId('tab-home');
+                if (homeTab && !homeTab.classList.contains('active')) return;
+                const anyOpen = document.querySelector('.modal-overlay.is-open');
+                if (anyOpen) return;
+                showOffer(offerIdx + 1, true);
+            }, 3500);
+        }
+
+        function setOfferPaused(paused) {
+            offerPaused = Boolean(paused);
+        }
+
+        function onOfferTouchStart(e) {
+            setOfferPaused(true);
+            offerTouchStartX = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
+        }
+
+        function onOfferTouchEnd(e) {
+            const endX = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : offerTouchStartX;
+            const dx = endX - offerTouchStartX;
+            if (Math.abs(dx) > 36) showOffer(offerIdx + (dx < 0 ? 1 : -1), true);
+            setOfferPaused(false);
+            startOfferAutoSlide();
+        }
+
+        function claimOfferToOrder(idx) {
+            const i = ((idx % offers.length) + offers.length) % offers.length;
+            const item = offers[i];
+            if (!item) return;
+            const offerLine = `[Offer ${item.code}: ${getOfferText('tag', i)} — ${getOfferText('title', i)}]`;
+            const detailsEl = byId('order-details');
+            if (detailsEl && !detailsEl.value.includes(offerLine)) {
+                detailsEl.value = detailsEl.value.trim()
+                    ? `${detailsEl.value.trim()}\n${offerLine}`
+                    : offerLine;
+            }
+            const dict = i18n[currentLang] || i18n.hi;
+            showAppToast(`${item.code} • ${dict.offer_copied_toast}`);
+            selectServiceForOrder(item.service);
+        }
+
+        function copyCurrentOfferCode() {
+            const item = offers[modalOfferIdx];
+            if (!item) return;
+            const code = item.code || '';
+            const offerLine = `[Offer ${code}: ${getOfferText('tag', modalOfferIdx)} — ${getOfferText('title', modalOfferIdx)}]`;
+            const detailsEl = byId('order-details');
+            if (detailsEl && !detailsEl.value.includes(offerLine)) {
+                detailsEl.value = detailsEl.value.trim()
+                    ? `${detailsEl.value.trim()}\n${offerLine}`
+                    : offerLine;
+            }
+            copyTextSafe(code);
+            const toast = byId('modal-offer-toast');
+            const dict = i18n[currentLang] || i18n.hi;
+            if (toast) {
+                toast.textContent = `${code} • ${dict.offer_copied_toast}`;
+                toast.classList.remove('opacity-0');
+                clearTimeout(offerToastTimer);
+                offerToastTimer = setTimeout(() => toast.classList.add('opacity-0'), 1800);
+            }
+        }
+
+        function openOfferModal(idx = offerIdx) {
+            modalOfferIdx = ((idx % offers.length) + offers.length) % offers.length;
+            const item = offers[modalOfferIdx];
+            const modal = byId('offer-modal');
+            if (!modal || !item) return;
+            const tagEl = byId('modal-offer-tag');
+            const counterEl = byId('modal-offer-counter');
+            const iconEl = byId('modal-offer-icon');
+            const titleEl = byId('modal-offer-title');
+            const badgeEl = byId('modal-offer-badge');
+            const toastEl = byId('modal-offer-toast');
+            const descEl = byId('modal-offer-desc');
+            const ruleEl = byId('modal-offer-rule');
+            const orderBtn = byId('modal-offer-order-btn');
+
+            if (tagEl) tagEl.textContent = getOfferText('tag', modalOfferIdx);
+            if (counterEl) counterEl.textContent = `${modalOfferIdx + 1} / ${offers.length}`;
+            if (iconEl) iconEl.textContent = item.icon;
+            if (titleEl) titleEl.textContent = getOfferText('title', modalOfferIdx);
+            if (badgeEl) badgeEl.textContent = getOfferText('badge', modalOfferIdx);
+            if (toastEl) toastEl.classList.add('opacity-0');
+            if (descEl) descEl.textContent = getOfferText('desc', modalOfferIdx);
+            if (ruleEl) ruleEl.textContent = getOfferText('rule', modalOfferIdx);
+            if (orderBtn) {
+                orderBtn.onclick = () => {
+                    closeOfferModal();
+                    claimOfferToOrder(modalOfferIdx);
+                };
+            }
+            modal.classList.add('is-open');
+        }
+
+        function stepOfferModal(delta) {
+            openOfferModal(modalOfferIdx + delta);
+        }
+
+        function onOfferModalTouchStart(e) {
+            modalTouchStartX = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
+        }
+
+        function onOfferModalTouchEnd(e) {
+            const endX = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : modalTouchStartX;
+            const dx = endX - modalTouchStartX;
+            if (Math.abs(dx) > 40) stepOfferModal(dx < 0 ? 1 : -1);
+        }
+
+        function closeOfferModal() {
+            const modal = byId('offer-modal');
+            if (modal) modal.classList.remove('is-open');
+        }
+
+        function setLanguage(lang) {
+            currentLang = i18n[lang] ? lang : 'hi';
+            const dict = i18n[currentLang];
+            safeStorageSet('localStorage', 'vbm_lang', currentLang);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-[#E50914]', 'text-white');
+                btn.classList.add('text-zinc-400');
+            });
+            const activeBtn = byId('lang-' + currentLang);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-[#E50914]', 'text-white');
+                activeBtn.classList.remove('text-zinc-400');
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            showOffer(offerIdx, false);
+            renderCustomerOrders();
+            const modal = byId('offer-modal');
+            if (modal && modal.classList.contains('is-open')) {
+                openOfferModal(modalOfferIdx);
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            const target = byId('tab-' + tabId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.toggle('text-[#E50914]', isActive);
+                btn.classList.toggle('text-zinc-400', !isActive);
+            });
+            if (tabId === 'home') {
+                offerPaused = false;
+                startOfferAutoSlide();
+            }
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+
+        function selectServiceForOrder(serviceName) {
+            const selectEl = byId('order-service');
+            if (selectEl) selectEl.value = serviceName;
+            switchTab('order');
+        }
+
+        function renderServices() {
+            const previewEl = byId('home-services-preview');
+            const listEl = byId('services-list');
+            if (previewEl) {
+                previewEl.innerHTML = services.slice(0, 4).map((s, idx) => `
+                    <button type="button" onclick="openServiceSheet(${idx})" class="ti-card rounded-2xl p-3.5 text-left flex items-center gap-3 cursor-pointer">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${s.color} text-white flex items-center justify-center text-base font-bold shrink-0">${s.icon}</div>
+                        <div class="min-w-0">
+                            <div class="text-[13px] font-bold text-white truncate">${escapeHtml(s.name)}</div>
+                            <div class="text-[10.5px] text-zinc-400 truncate">${escapeHtml(s.sub)}</div>
+                        </div>
+                    </button>
+                `).join('');
+            }
+            if (listEl) {
+                listEl.innerHTML = services.map((s, idx) => `
+                    <button type="button" onclick="openServiceSheet(${idx})" class="w-full ti-card rounded-2xl p-3.5 text-left flex items-center gap-3.5 cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} text-white flex items-center justify-center text-xl font-bold shrink-0">${s.icon}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[14.5px] font-bold text-white">${escapeHtml(s.name)}</div>
+                            <div class="text-xs text-zinc-400 mt-0.5 truncate">${escapeHtml(s.sub)}</div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-[#E50914]/15 border border-[#E50914]/30 text-[#E50914] text-[11px] font-bold shrink-0">View →</span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function openServiceSheet(idx) {
+            const s = services[idx];
+            const sheet = byId('service-sheet');
+            if (!s || !sheet) return;
+            const iconEl = byId('sheet-icon');
+            const titleEl = byId('sheet-title');
+            const subEl = byId('sheet-sub');
+            const descEl = byId('sheet-desc');
+            const orderBtn = byId('sheet-order-btn');
+            if (iconEl) {
+                iconEl.className = `w-12 h-12 rounded-2xl bg-gradient-to-br ${s.color} text-white flex items-center justify-center text-xl font-bold shrink-0`;
+                iconEl.textContent = s.icon;
+            }
+            if (titleEl) titleEl.textContent = s.name;
+            if (subEl) subEl.textContent = s.sub;
+            if (descEl) descEl.textContent = s.desc;
+            if (orderBtn) {
+                orderBtn.onclick = () => {
+                    closeServiceSheet();
+                    selectServiceForOrder(s.name);
+                };
+            }
+            sheet.classList.add('is-open');
+        }
+
+        function closeServiceSheet() {
+            const sheet = byId('service-sheet');
+            if (sheet) sheet.classList.remove('is-open');
+        }
+
+        function renderGallery(filter = 'all') {
+            const grid = byId('gallery-grid');
+            if (!grid) return;
+            const items = filter === 'all' ? gallery : gallery.filter(g => g.cat === filter);
+            grid.innerHTML = items.map(g => {
+                const origIdx = gallery.indexOf(g);
+                return `
+                <button type="button" onclick="openLightbox(${origIdx})" class="ti-card rounded-2xl overflow-hidden text-left cursor-pointer">
+                    <div class="h-32 bg-gradient-to-br ${g.grad} p-3 flex flex-col justify-between text-white">
+                        <span class="self-start px-2 py-0.5 rounded-full bg-black/40 text-[9.5px] font-bold uppercase tracking-wider">${escapeHtml(g.cat)}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold leading-tight">${escapeHtml(g.title)}</span>
+                            <span class="text-lg opacity-80">${g.icon}</span>
+                        </div>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function filterGallery(cat, btn) {
+            document.querySelectorAll('.gal-filter').forEach(b => {
+                b.className = 'gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-xs font-semibold cursor-pointer';
+            });
+            if (btn) btn.className = 'gal-filter shrink-0 px-4 py-1.5 rounded-full bg-[#E50914] text-white text-xs font-semibold cursor-pointer';
+            renderGallery(cat);
+        }
+
+        function openLightbox(idx) {
+            const g = gallery[idx];
+            const lb = byId('gallery-lightbox');
+            if (!g || !lb) return;
+            const bgEl = byId('lb-bg');
+            const catEl = byId('lb-cat');
+            const titleEl = byId('lb-title');
+            const iconEl = byId('lb-icon');
+            const orderBtn = byId('lb-order-btn');
+            if (bgEl) bgEl.className = `h-64 bg-gradient-to-br ${g.grad} p-5 flex flex-col justify-between text-white`;
+            if (catEl) catEl.textContent = g.cat;
+            if (titleEl) titleEl.textContent = g.title;
+            if (iconEl) iconEl.textContent = g.icon;
+            if (orderBtn) {
+                orderBtn.onclick = () => {
+                    closeLightbox();
+                    selectServiceForOrder(g.service);
+                };
+            }
+            lb.classList.add('is-open');
+        }
+
+        function closeLightbox() {
+            const lb = byId('gallery-lightbox');
+            if (lb) lb.classList.remove('is-open');
+        }
+
+        function showReview(idx) {
+            const r = reviews[idx % reviews.length];
+            if (!r) return;
+            const avatarEl = byId('rev-avatar');
+            const nameEl = byId('rev-name');
+            const textEl = byId('rev-text');
+            const counterEl = byId('rev-counter');
+            if (avatarEl) avatarEl.textContent = r.name.charAt(0).toUpperCase();
+            if (nameEl) nameEl.textContent = r.name;
+            if (textEl) textEl.textContent = `"${r.text}"`;
+            if (counterEl) counterEl.textContent = `${(idx % reviews.length) + 1} / ${reviews.length}`;
+        }
+
+        function loadProfile() {
+            let prof = { name: 'Guest Customer', contact: '' };
+            const saved = safeStorageGet('localStorage', 'vbm_customer_profile');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === 'object') prof = parsed;
+                } catch (e) {}
+            }
+            const name = prof.name || 'Guest Customer';
+            const nameDisp = byId('prof-name-display');
+            const contactDisp = byId('prof-contact-display');
+            const avatarDisp = byId('prof-avatar');
+            if (nameDisp) nameDisp.textContent = name;
+            if (contactDisp) contactDisp.textContent = prof.contact || '+91 —';
+            if (avatarDisp) avatarDisp.textContent = name.charAt(0).toUpperCase();
+
+            const orderName = byId('order-name');
+            const orderPhone = byId('order-phone');
+            if (orderName && prof.name && prof.name !== 'Guest Customer' && !orderName.value) {
+                orderName.value = prof.name;
+            }
+            if (orderPhone && prof.contact && !prof.contact.includes('@') && !orderPhone.value) {
+                orderPhone.value = prof.contact;
+            }
+        }
+
+        function toggleProfileEdit(force) {
+            const form = byId('prof-edit-form');
+            if (!form) return;
+            const isHidden = form.classList.contains('hidden');
+            const show = typeof force === 'boolean' ? force : isHidden;
+            if (show) {
+                let saved = {};
+                const raw = safeStorageGet('localStorage', 'vbm_customer_profile');
+                if (raw) {
+                    try { saved = JSON.parse(raw) || {}; } catch (e) {}
+                }
+                const nameInput = byId('prof-name-input');
+                const contactInput = byId('prof-contact-input');
+                if (nameInput) nameInput.value = saved.name || '';
+                if (contactInput) contactInput.value = saved.contact || '';
+            }
+            form.classList.toggle('hidden', !show);
+        }
+
+        function saveProfile(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const nameInput = byId('prof-name-input');
+            const contactInput = byId('prof-contact-input');
+            const name = nameInput ? nameInput.value.trim() : '';
+            const contact = contactInput ? contactInput.value.trim() : '';
+            safeStorageSet('localStorage', 'vbm_customer_profile', JSON.stringify({ name, contact }));
+            loadProfile();
+            toggleProfileEdit(false);
+        }
+
+        function extractOfferTag(details) {
+            const match = String(details || '').match(/\[Offer\s+([^\]]+)\]/i);
+            return match ? match[1].trim() : '';
+        }
+
+        function getCustomerOrders() {
+            const raw = safeStorageGet('localStorage', 'vbm_customer_orders');
+            if (!raw) return [];
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomerOrder(record) {
+            const orders = getCustomerOrders();
+            orders.unshift(record);
+            safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify(orders.slice(0, 30)));
+            renderCustomerOrders();
+        }
+
+        function setOrderFilter(mode, btn) {
+            orderFilterMode = ['all', 'pending', 'completed', 'offer'].includes(mode) ? mode : 'all';
+            document.querySelectorAll('.order-filter-pill').forEach(b => {
+                const isActive = b.getAttribute('data-order-filter') === orderFilterMode;
+                b.className = isActive
+                    ? 'order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#E50914] text-white text-[10.5px] font-bold cursor-pointer'
+                    : 'order-filter-pill shrink-0 px-3 py-1 rounded-full bg-[#111114] border border-[#27272A] text-zinc-300 text-[10.5px] font-semibold cursor-pointer';
+            });
+            if (btn) cancelClearCustomerOrders();
+            renderCustomerOrders();
+        }
+
+        function toggleOrdersDrawer(force) {
+            const drawer = byId('customer-orders-drawer');
+            const toggleBtn = byId('orders-drawer-toggle');
+            if (!drawer) return;
+            ordersDrawerOpen = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !ordersDrawerOpen);
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(ordersDrawerOpen));
+        }
+
+        function requestClearCustomerOrders() {
+            const box = byId('orders-clear-confirm');
+            if (box) box.classList.remove('hidden');
+        }
+
+        function cancelClearCustomerOrders() {
+            const box = byId('orders-clear-confirm');
+            if (box) box.classList.add('hidden');
+        }
+
+        function clearCustomerOrders() {
+            safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify([]));
+            cancelClearCustomerOrders();
+            setOrderFilter('all');
+            const dict = i18n[currentLang] || i18n.hi;
+            showAppToast(dict.orders_cleared_toast);
+        }
+
+        function deleteCustomerOrder(orderId) {
+            const orders = getCustomerOrders().filter(o => o.id !== orderId);
+            safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify(orders));
+            renderCustomerOrders();
+            const dict = i18n[currentLang] || i18n.hi;
+            showAppToast(dict.orders_deleted_toast);
+        }
+
+        function toggleOrderStatus(orderId) {
+            const orders = getCustomerOrders().map(o => {
+                if (o.id !== orderId) return o;
+                return Object.assign({}, o, { status: o.status === 'Completed' ? 'Pending' : 'Completed' });
+            });
+            safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify(orders));
+            renderCustomerOrders();
+            const dict = i18n[currentLang] || i18n.hi;
+            showAppToast(dict.orders_status_updated_toast);
+        }
+
+        function copyOrderSummary(orderId) {
+            const found = getCustomerOrders().find(o => o.id === orderId);
+            if (!found) return;
+            const offerLabel = found.offer || extractOfferTag(found.details);
+            const lines = [
+                `VBM GRAPHICS — ${found.id}`,
+                `Service: ${found.service}`,
+                `Date: ${found.date || ''}${found.time ? ' • ' + found.time : ''}`,
+                `Status: ${found.status === 'Completed' ? 'Completed' : 'Pending'}`
+            ];
+            if (offerLabel) lines.push(`Offer: ${offerLabel}`);
+            if (found.details) lines.push(`Details: ${found.details}`);
+            copyTextSafe(lines.join('\n'));
+            const dict = i18n[currentLang] || i18n.hi;
+            showAppToast(dict.orders_copied_toast);
+        }
+
+        function renderCustomerOrders() {
+            const listEl = byId('customer-orders-list');
+            const countEl = byId('orders-count-badge');
+            const clearBtn = byId('orders-clear-btn');
+            if (!listEl) return;
+            const dict = i18n[currentLang] || i18n.hi;
+            const orders = getCustomerOrders();
+            if (countEl) countEl.textContent = String(orders.length);
+            if (clearBtn) clearBtn.classList.toggle('hidden', orders.length === 0);
+
+            const completedCount = orders.filter(o => o.status === 'Completed').length;
+            const pendingCount = orders.length - completedCount;
+            const statTotal = byId('orders-stat-total');
+            const statPending = byId('orders-stat-pending');
+            const statCompleted = byId('orders-stat-completed');
+            if (statTotal) statTotal.textContent = String(orders.length);
+            if (statPending) statPending.textContent = String(pendingCount);
+            if (statCompleted) statCompleted.textContent = String(completedCount);
+
+            if (!orders.length) {
+                cancelClearCustomerOrders();
+                listEl.innerHTML = `<div class="ti-card rounded-2xl p-4 text-center text-xs text-zinc-400">${escapeHtml(dict.orders_empty)}</div>`;
+                return;
+            }
+
+            const filtered = orders.filter(o => {
+                const isCompleted = o.status === 'Completed';
+                const hasOffer = Boolean(o.offer || extractOfferTag(o.details));
+                if (orderFilterMode === 'offer') return hasOffer;
+                if (orderFilterMode === 'completed') return isCompleted;
+                if (orderFilterMode === 'pending') return !isCompleted;
+                return true;
+            });
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="ti-card rounded-2xl p-4 text-center text-xs text-zinc-400">${escapeHtml(dict.orders_filter_empty)}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(o => {
+                const isCompleted = o.status === 'Completed';
+                const statusLabel = isCompleted ? dict.order_status_completed : dict.order_status_pending;
+                const statusClass = isCompleted
+                    ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400'
+                    : 'bg-amber-500/15 border-amber-400/35 text-amber-300';
+                const offerLabel = o.offer || extractOfferTag(o.details);
+                const metaTime = o.time ? `${o.date} • ${o.time}` : o.date;
+                return `
+                <div class="order-receipt-card rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2 pb-2 border-b border-dashed border-zinc-800">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded-md bg-[#E50914]/15 border border-[#E50914]/30 text-[#E50914] text-[10px] font-extrabold">${escapeHtml(o.service)}</span>
+                                <span class="text-[11px] font-bold text-white truncate">${escapeHtml(o.id)}</span>
+                            </div>
+                            <div class="text-[10px] text-zinc-500 mt-1">${escapeHtml(metaTime || '')}</div>
+                        </div>
+                        <button type="button" onclick="toggleOrderStatus('${escapeHtml(o.id)}')" class="shrink-0 px-2.5 py-1 rounded-full border text-[10px] font-bold cursor-pointer ${statusClass}">${escapeHtml(statusLabel)}</button>
+                    </div>
+                    ${offerLabel ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[10px] font-bold">✦ ${escapeHtml(offerLabel)}</div>` : ''}
+                    <p class="text-xs text-zinc-300 break-words leading-relaxed">${escapeHtml(o.details || dict.order_no_details)}</p>
+                    <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="toggleOrderStatus('${escapeHtml(o.id)}')" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-[#27272A] text-zinc-200 text-[10.5px] font-semibold transition-colors cursor-pointer">${escapeHtml(isCompleted ? dict.order_mark_pending : dict.order_mark_complete)}</button>
+                            <button type="button" onclick="copyOrderSummary('${escapeHtml(o.id)}')" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-[#27272A] text-zinc-200 text-[10.5px] font-semibold transition-colors cursor-pointer">${escapeHtml(dict.order_copy_btn)}</button>
+                            <button type="button" onclick="deleteCustomerOrder('${escapeHtml(o.id)}')" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-rose-950/50 border border-[#27272A] hover:border-rose-500/40 text-rose-400 text-[10.5px] font-semibold transition-colors cursor-pointer">${escapeHtml(dict.order_delete_btn)}</button>
+                        </div>
+                        <button type="button" onclick="reorderSavedOrder('${escapeHtml(o.id)}')" class="px-3 py-1.5 rounded-xl bg-[#E50914]/15 hover:bg-[#E50914]/25 border border-[#E50914]/35 text-[#E50914] text-[11px] font-bold transition-colors cursor-pointer">${escapeHtml(dict.order_reorder)}</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function reorderSavedOrder(orderId) {
+            const found = getCustomerOrders().find(o => o.id === orderId);
+            if (!found) return;
+            const selectEl = byId('order-service');
+            const detailsEl = byId('order-details');
+            if (selectEl) {
+                const hasOpt = Array.from(selectEl.options).some(opt => opt.value === found.service);
+                if (hasOpt) selectEl.value = found.service;
+            }
+            if (detailsEl && found.details) detailsEl.value = found.details;
+            switchTab('order');
+        }
+
+        function submitOrder(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const serviceEl = byId('order-service');
+            const nameEl = byId('order-name');
+            const phoneEl = byId('order-phone');
+            const detailsEl = byId('order-details');
+
+            const service = serviceEl ? serviceEl.value : 'Logos';
+            const name = nameEl ? nameEl.value.trim() : '';
+            const phone = phoneEl ? phoneEl.value.trim() : '';
+            const details = detailsEl ? detailsEl.value.trim() : '';
+
+            const now = new Date();
+            const record = {
+                id: 'VBM-' + now.getTime().toString().slice(-6),
+                service,
+                name,
+                phone,
+                offer: extractOfferTag(details),
+                details,
+                date: now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+                time: now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                status: 'Pending'
+            };
+            saveCustomerOrder(record);
+
+            let msg = `नमस्ते VBM GRAPHICS!\nनया ऑर्डर:\n🆔 ID: ${record.id}\n🎨 सेवा: ${service}\n👤 नाम: ${name}\n📞 नंबर: ${phone}`;
+            if (details) msg += `\n📝 विवरण: ${details}`;
+            try {
+                window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            } catch (err) {}
+        }
+
+        const CONTACT_CHANNELS = {
+            whatsapp: { kind: 'external', url: `https://wa.me/${WA_NUMBER}`, label: 'WhatsApp', value: '+91 74259 17117' },
+            call: { kind: 'direct', url: 'tel:+917425917117', badge: 'PHONE SUPPORT', title: 'Call VBM GRAPHICS', actionLabel: 'Dial Now ↗', label: 'Call Us', value: '7425917117', copyValue: '7425917117' },
+            email: { kind: 'direct', url: 'mailto:vbmgraphics1@gmail.com', badge: 'EMAIL SUPPORT', title: 'Email VBM GRAPHICS', actionLabel: 'Open Mail App ↗', label: 'Email Us', value: 'vbmgraphics1@gmail.com', copyValue: 'vbmgraphics1@gmail.com' },
+            website: { kind: 'external', url: 'https://vbmgraphics1.blogspot.com', label: 'Website', value: 'vbmgraphics1.blogspot.com' },
+            instagram: { kind: 'external', url: 'https://instagram.com/vbm_graphics', label: 'Instagram', value: 'instagram.com/vbm_graphics' },
+            facebook: { kind: 'external', url: 'https://facebook.com/vbm_graphics', label: 'Facebook', value: 'facebook.com/vbm_graphics' },
+            twitter: { kind: 'external', url: 'https://twitter.com/vbm_graphics', label: 'Twitter', value: 'twitter.com/vbm_graphics' },
+            youtube: { kind: 'external', url: 'https://youtube.com/@VBM_GRAPHICS', label: 'YouTube', value: 'youtube.com/@VBM_GRAPHICS' }
+        };
+
+        function handleContactClick(key) {
+            const channel = CONTACT_CHANNELS[key];
+            if (!channel) return;
+
+            showAppToast(`${channel.label} • ${channel.value}`);
+
+            if (channel.kind === 'direct') {
+                contactFallbackValue = channel.copyValue || channel.value;
+                const badge = byId('contact-fb-badge');
+                const title = byId('contact-fb-title');
+                const valueEl = byId('contact-fb-value');
+                const actionLink = byId('contact-sheet-action');
+                if (badge) badge.textContent = channel.badge || 'DIRECT CONTACT';
+                if (title) title.textContent = channel.title || channel.label;
+                if (valueEl) valueEl.textContent = channel.value;
+                if (actionLink) {
+                    // Set href synchronously on click so tapping the anchor triggers native tel:/mailto: directly
+                    actionLink.setAttribute('href', channel.url);
+                    actionLink.setAttribute('target', '_top');
+                    actionLink.setAttribute('rel', 'noopener');
+                    actionLink.textContent = channel.actionLabel || 'Open Now ↗';
+                }
+                const modal = byId('contact-fallback-modal');
+                if (modal) modal.classList.add('is-open');
+                return;
+            }
+
+            try {
+                window.open(channel.url, '_blank', 'noopener');
+            } catch (err) {}
+        }
+
+        function copyContactFallbackValue() {
+            copyTextSafe(contactFallbackValue);
+            showAppToast(`Copied: ${contactFallbackValue}`);
+        }
+
+        function closeContactFallback() {
+            const modal = byId('contact-fallback-modal');
+            if (modal) modal.classList.remove('is-open');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!e || e.key !== 'Escape') return;
+            closeContactFallback();
+            closeOfferModal();
+            closeServiceSheet();
+            closeLightbox();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                offerPaused = false;
+                startOfferAutoSlide();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            closeContactFallback();
+            closeOfferModal();
+            closeServiceSheet();
+            closeLightbox();
+
+            renderServices();
+            renderGallery('all');
+            loadProfile();
+            renderCustomerOrders();
+            showOffer(0, false);
+            showReview(0);
+
+            const savedLang = safeStorageGet('localStorage', 'vbm_lang') || 'hi';
+            setLanguage(savedLang);
+
+            startOfferAutoSlide();
+
+            setInterval(() => {
+                reviewIdx = (reviewIdx + 1) % reviews.length;
+                showReview(reviewIdx);
+            }, 3800);
+
+            const shownInSession = safeStorageGet('sessionStorage', 'vbm_offer_popup_shown') === '1';
+            if (!shownInSession && !sessionOfferTriggered) {
+                sessionOfferTriggered = true;
+                safeStorageSet('sessionStorage', 'vbm_offer_popup_shown', '1');
+                setTimeout(() => {
+                    const anyOpen = document.querySelector('.modal-overlay.is-open');
+                    if (!anyOpen) openOfferModal(0);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
