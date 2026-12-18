@@ -2,7 +2,9 @@ const CACHE_NAME = "vbm-graphics-v1";
 const ASSETS = [
   "/vbm_graphics_app/",
   "/vbm_graphics_app/index.html",
-  "/vbm_graphics_app/manifest.json"
+  "/vbm_graphics_app/manifest.json",
+  "/vbm_graphics_app/icon-192.png",
+  "/vbm_graphics_app/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
