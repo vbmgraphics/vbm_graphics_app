@@ -1,0 +1,25 @@
+{
+  "name": "VBM GRAPHICS",
+  "short_name": "VBM GRAPHICS",
+  "description": "VBM GRAPHICS mobile web app - All India Online Service.",
+  "start_url": "/vbm_graphics_app/",
+  "scope": "/vbm_graphics_app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#E50914",
+  "icons": [
+    {
+      "src": "/vbm_graphics_app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/vbm_graphics_app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
