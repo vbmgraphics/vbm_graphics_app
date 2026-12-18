@@ -10,7 +10,14 @@
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#E50914",
+  "lang": "hi-IN",
+  "dir": "ltr",
   "categories": ["design", "business"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "auto"]
+  },
+  "handle_links": "preferred",
   "icons": [
     {
       "src": "/vbm_graphics_app/icon-192.png",
