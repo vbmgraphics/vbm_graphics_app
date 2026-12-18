@@ -1,4 +1,4 @@
-{
+<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/vbm_graphics_app/sw.js"));}</script>
   "name": "VBM GRAPHICS",
   "short_name": "VBM GRAPHICS",
   "description": "VBM GRAPHICS mobile web app - All India Online Service.",
