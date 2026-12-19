@@ -1468,16 +1468,24 @@
         }
 
         function toggleOrderStatus(orderId) {
-            const orders = getCustomerOrders().map(o => {
-                if (o.id !== orderId) return o;
-                return Object.assign({}, o, { status: o.status === 'Completed' ? 'Pending' : 'Completed' });
-            });
-            safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify(orders));
-            renderCustomerOrders();
-            const dict = i18n[currentLang] || i18n.hi;
-            showAppToast(dict.orders_status_updated_toast);
-        }
+  const orders = getCustomerOrders();
+  const order = orders.find(o => o.id === orderId);
+  if (!order || order.status === 'Completed') return;
 
+  const ok = window.confirm('क्या इस ऑर्डर को Completed करना है? बाद में यह Pending नहीं होगा।');
+  if (!ok) return;
+
+  const updated = orders.map(o =>
+    o.id === orderId ? Object.assign({}, o, { status: 'Completed' }) : o
+  );
+
+  safeStorageSet('localStorage', 'vbm_customer_orders', JSON.stringify(updated));
+  renderCustomerOrders();
+
+  const dict = i18n[currentLang] || i18n.hi;
+  showAppToast(dict.orders_status_updated_toast);
+        }
+    
         function copyOrderSummary(orderId) {
             const found = getCustomerOrders().find(o => o.id === orderId);
             if (!found) return;
